@@ -3,11 +3,13 @@ package me.kall.dimtpcmd;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.DimensionArgument;
 import net.minecraft.commands.arguments.coordinates.Coordinates;
 import net.minecraft.commands.arguments.coordinates.Vec3Argument;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -27,13 +29,13 @@ public final class DimtpCmd {
 
     public void onRegisterCmd(@NotNull RegisterCommandsEvent event) {
         event.getDispatcher().register(LiteralArgumentBuilder.<CommandSourceStack>literal("dimtp")
-                .requires(player -> player.hasPermission(2))
+                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(
-                        RequiredArgumentBuilder.<CommandSourceStack, ResourceLocation>argument("dimension", DimensionArgument.dimension())
+                        RequiredArgumentBuilder.<CommandSourceStack, Identifier>argument("dimension", DimensionArgument.dimension())
                                 .executes(context -> {
                                     ServerPlayer player = context.getSource().getPlayerOrException();
                                     Vec3 pos = player.position();
-                                    player.teleportTo(DimensionArgument.getDimension(context, "dimension"), pos.x, pos.y, pos.z, player.getYRot(), player.getXRot());
+                                    player.teleport(new TeleportTransition(DimensionArgument.getDimension(context, "dimension"), pos, player.getDeltaMovement(), player.getXRot(), player.getYRot(), arg -> {}));
                                     return 1;
                                 })
                                 .then(
@@ -41,7 +43,7 @@ public final class DimtpCmd {
                                                 .executes(context -> {
                                                     ServerPlayer player = context.getSource().getPlayerOrException();
                                                     Vec3 pos = Vec3Argument.getVec3(context, "position");
-                                                    player.teleportTo(DimensionArgument.getDimension(context, "dimension"), pos.x, pos.y, pos.z, player.getYRot(), player.getXRot());
+                                                    player.teleport(new TeleportTransition(DimensionArgument.getDimension(context, "dimension"), pos, player.getDeltaMovement(), player.getXRot(), player.getYRot(), arg -> {}));
                                                     return 1;
                                                 })
                                 )

@@ -2,12 +2,13 @@ import net.darkhax.curseforgegradle.TaskPublishCurseForge
 import net.darkhax.curseforgegradle.UploadArtifact
 
 plugins {
-    id 'dev.architectury.loom' version '1.10-SNAPSHOT'
+    id 'dev.architectury.loom' version '1.13-SNAPSHOT'
     id "com.github.johnrengelman.shadow" version "8.1.1"
     id 'net.darkhax.curseforgegradle' version '1.1.+'
+    id 'net.neoforged.moddev' version '2.0.139'
 }
 
-boolean isNeo = minecraft_version == "1.21.1"
+boolean isNeo = minecraft_version == "1.21.1" || minecraft_version == "1.21.11"
 boolean isOld = minecraft_version == "1.16.5"
 
 boolean useShadow = use_shadow == "true"
@@ -77,7 +78,8 @@ def versionMap = [
     "1.19.2": [forge: "43.5.0", parchment: "2022.11.27", ftbChunks: "5710631", ftbLib: "4661834", opac: "6242849", embeddium: "5539178", provider: "6851068", jsonate: "6903435", blockTracker: "7057644"],
     "1.18.2": [forge: "40.3.10", parchment: "2022.11.06", ftbChunks: "5423717", ftbLib: "4396792", opac: "6242845", embeddium: "5322305", provider: "6849704", jsonate: "6903435", blockTracker: "7057635"],
     "1.16.5": [forge: "36.2.42", parchment: "2022.03.06", ftbChunks: "4297564", ftbLib: "3553840", opac: "unfound" , embeddium: "5322311", provider: "6849710", jsonate: "6903435", blockTracker: "7057629"],
-    "1.21.1": [neo  : "21.1.192", parchment: "2024.11.17", ftbChunks: "6504893", ftbLib: "6711324", opac: "6476205", embeddium: "6118392", provider: "6849715", jsonate: "6903433", blockTracker: "7057640"]
+    "1.21.1": [neo  : "21.1.192", parchment: "2024.11.17", ftbChunks: "6504893", ftbLib: "6711324", opac: "6476205", embeddium: "6118392", provider: "6849715", jsonate: "6903433", blockTracker: "7057640"],
+    "1.21.11": [neo: "21.11.30-beta", parchment: "2025.12.20", ftbChunks: "", ftbLib: "", opac: "", embeddium: "", provider: "", jsonate: "", blockTracker: ""]
 ]
 
 LinkedHashMap<String, String> versionInfo = versionMap[minecraft_version]
